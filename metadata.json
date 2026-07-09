@@ -1,0 +1,6 @@
+{
+  "name": "Stack Data Structure Visualizer",
+  "description": "An interactive retro-futurism-themed simulator for visualizing Stack LIFO data structures (Push, Pop, Peek, Min/Max stats, and Operations Log) designed for computer science students and educators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

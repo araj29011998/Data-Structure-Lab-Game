@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack Data Structure Visualizer [LIFO_DECK]</title>
+  <!-- Google Fonts for Retro-Futurist styling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="crt">
+  <!-- Matrix Grid Background -->
+  <div class="grid-background" id="gridBg"></div>
+
+  <!-- Main System Wrapper -->
+  <main class="system-container" id="mainContainer">
+    
+    <!-- System Decors and Metadata Rails -->
+    <div class="system-rail top-rail">
+      <div class="rail-segment">[ SYS_STATUS: OPERATIONAL ]</div>
+      <div class="rail-segment flex-grow"></div>
+      <div class="rail-segment">[ CORE_TEMP: 32°C ]</div>
+      <div class="rail-segment clock-segment" id="liveClock">00:00:00 UTC</div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="system-header" id="sysHeader">
+      <h1 class="glitch-title" data-text="STACK DATA STRUCTURE VISUALIZER">STACK DATA STRUCTURE VISUALIZER</h1>
+      <p class="system-subtitle">LEARN PUSH, POP, PEEK, MIN, MAX, AND LIFO VISUALLY // TERMINAL v1.0.4</p>
+    </header>
+
+    <!-- Content Grid -->
+    <div class="layout-grid">
+      
+      <!-- LEFT SECTION: Introduction, Chips and Operations -->
+      <section class="control-column">
+        
+        <!-- Introduction Module -->
+        <article class="cyber-card intro-card" id="introCard">
+          <div class="card-header">
+            <span class="card-icon">■</span>
+            <h2 class="card-title">SYSTEM_CORE_INFO</h2>
+          </div>
+          <div class="card-body">
+            <p class="intro-line"><span class="highlight-cyan">&gt; STACK</span> is a linear data structure that operates under the <span class="highlight-magenta">LIFO (Last In, First Out)</span> model.</p>
+            <p class="intro-line"><span class="highlight-cyan">&gt; ANALOGY:</span> Similar to a vertical stack of dinner plates; you only add or remove from the absolute top.</p>
+            <p class="intro-line"><span class="highlight-cyan">&gt; PRINCIPLE:</span> The last item pushed onto the stack is inevitably the first item to be popped off.</p>
+          </div>
+        </article>
+
+        <!-- Available Chips Panel -->
+        <div class="cyber-card" id="chipsCard">
+          <div class="card-header">
+            <span class="card-icon">▲</span>
+            <h2 class="card-title">AVAILABLE_SECTORS (CLICK TO PUSH)</h2>
+          </div>
+          <div class="card-body">
+            <p class="section-instruction">Select a data sector block below to initiate a <span class="highlight-cyan">PUSH</span> sequence into the LIFO buffer:</p>
+            <div class="chips-rack" id="chipsRack">
+              <!-- Disk 4 -->
+              <button class="sector-chip color-1" data-val="4" id="chip-4">
+                <span class="chip-hex">0x04</span>
+                <span class="chip-val">4</span>
+              </button>
+              <!-- Disk 7 -->
+              <button class="sector-chip color-2" data-val="7" id="chip-7">
+                <span class="chip-hex">0x07</span>
+                <span class="chip-val">7</span>
+              </button>
+              <!-- Disk 2 -->
+              <button class="sector-chip color-3" data-val="2" id="chip-2">
+                <span class="chip-hex">0x02</span>
+                <span class="chip-val">2</span>
+              </button>
+              <!-- Disk 9 -->
+              <button class="sector-chip color-4" data-val="9" id="chip-9">
+                <span class="chip-hex">0x09</span>
+                <span class="chip-val">9</span>
+              </button>
+              <!-- Disk 5 -->
+              <button class="sector-chip color-5" data-val="5" id="chip-5">
+                <span class="chip-hex">0x05</span>
+                <span class="chip-val">5</span>
+              </button>
+              <!-- Disk 3 -->
+              <button class="sector-chip color-6" data-val="3" id="chip-3">
+                <span class="chip-hex">0x03</span>
+                <span class="chip-val">3</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Controls Console -->
+        <div class="cyber-card" id="controlsCard">
+          <div class="card-header">
+            <span class="card-icon">⚙</span>
+            <h2 class="card-title">LIFO_BUFFER_CONTROLLER</h2>
+          </div>
+          <div class="card-body">
+            <div class="console-buttons">
+              <!-- POP Button -->
+              <button class="console-btn btn-pop" id="btnPop" title="Remove the top element from the stack">
+                <span class="btn-glow"></span>
+                <span class="btn-text">POP [EVACUATE]</span>
+              </button>
+              <!-- PEEK Button -->
+              <button class="console-btn btn-peek" id="btnPeek" title="View the top element without removing it">
+                <span class="btn-glow"></span>
+                <span class="btn-text">PEEK [QUERY_TOP]</span>
+              </button>
+              <!-- CLEAR Button -->
+              <button class="console-btn btn-clear" id="btnClear" title="Clear all elements in the stack">
+                <span class="btn-glow"></span>
+                <span class="btn-text">CLEAR_BUFFER</span>
+              </button>
+              <!-- RESET Button -->
+              <button class="console-btn btn-reset" id="btnReset" title="Restore all available disks">
+                <span class="btn-glow"></span>
+                <span class="btn-text">RELOAD_CHIPS</span>
+              </button>
+            </div>
+            
+            <!-- Extra Utility Controls -->
+            <div class="utility-row">
+              <button class="util-toggle-btn" id="toggleCrt" title="Toggle retro scanlines visual effect">
+                SCANLINES: <span class="status-indicator active" id="crtStatus">ON</span>
+              </button>
+              <button class="util-toggle-btn" id="toggleMatrix" title="Toggle animated grid background">
+                MATRIX_BG: <span class="status-indicator active" id="matrixStatus">ON</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STDOUT Operations Log -->
+        <div class="cyber-card log-card" id="logCard">
+          <div class="card-header">
+            <span class="card-icon">▤</span>
+            <h2 class="card-title">STDOUT_CONSOLE_LOG</h2>
+            <button class="clear-log-btn" id="btnClearLog">CLEAR_LOG</button>
+          </div>
+          <div class="card-body">
+            <div class="terminal-log" id="terminalLog">
+              <div class="log-line system-msg">[SYSTEM] LIFO core initialized. Waiting for instruction...</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT SECTION: Buffer visualizer chamber and Telemetry Stats HUD -->
+      <section class="visualizer-column">
+        
+        <!-- Visual Stack Chamber -->
+        <div class="cyber-card visualizer-card" id="visualizerCard">
+          <div class="card-header">
+            <span class="card-icon">▼</span>
+            <h2 class="card-title">LIFO_BUFFER_CHAMBER [MAX_CAP: 5]</h2>
+          </div>
+          <div class="card-body stack-chamber-wrapper">
+            
+            <div class="chamber-header">
+              <div class="top-pointer-label" id="peekIndicator">
+                <span class="pointer-arrow">&darr;</span> [ PEEK_INTERFACE_PORT ] <span class="pointer-arrow">&darr;</span>
+              </div>
+            </div>
+
+            <!-- The Vertical Stack Container -->
+            <div class="stack-container" id="stackChamber">
+              <!-- Slot 4 (Top of chamber, index 4) -->
+              <div class="stack-slot" data-index="4" id="slot-4">
+                <span class="slot-marker">[INDEX_4]</span>
+                <div class="slot-content"></div>
+              </div>
+              <!-- Slot 3 (index 3) -->
+              <div class="stack-slot" data-index="3" id="slot-3">
+                <span class="slot-marker">[INDEX_3]</span>
+                <div class="slot-content"></div>
+              </div>
+              <!-- Slot 2 (index 2) -->
+              <div class="stack-slot" data-index="2" id="slot-2">
+                <span class="slot-marker">[INDEX_2]</span>
+                <div class="slot-content"></div>
+              </div>
+              <!-- Slot 1 (index 1) -->
+              <div class="stack-slot" data-index="1" id="slot-1">
+                <span class="slot-marker">[INDEX_1]</span>
+                <div class="slot-content"></div>
+              </div>
+              <!-- Slot 0 (Bottom of chamber, index 0) -->
+              <div class="stack-slot" data-index="0" id="slot-0">
+                <span class="slot-marker">[INDEX_0]</span>
+                <div class="slot-content"></div>
+              </div>
+
+              <!-- Empty Stack Visual Label -->
+              <div class="empty-chamber-label" id="emptyLabel">
+                <div class="empty-title">BUFFER_EMPTY</div>
+                <div class="empty-subtitle">awaiting sector push sequence...</div>
+              </div>
+            </div>
+
+            <!-- Stack Base Label -->
+            <div class="chamber-base-plate">
+              <span class="base-plate-text">■■■■■ STACK_BASE_PLATE [LIFO_LOCK] ■■■■■</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Telemetry Stats Panel -->
+        <div class="cyber-card" id="statsCard">
+          <div class="card-header">
+            <span class="card-icon">✦</span>
+            <h2 class="card-title">BUFFER_TELEMETRY_HUD</h2>
+          </div>
+          <div class="card-body">
+            <div class="stats-grid">
+              
+              <div class="stat-box full-width">
+                <div class="stat-label">CURRENT_ARRAY_STATE</div>
+                <div class="stat-value font-mono highlight-cyan" id="statArray">[ ]</div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-label">TOP_ELEMENT</div>
+                <div class="stat-value font-mono highlight-magenta" id="statTop">NULL</div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-label">STACK_SIZE</div>
+                <div class="stat-value font-mono text-green" id="statSize">0 / 5</div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-label">MINIMUM_VALUE</div>
+                <div class="stat-value font-mono" id="statMin">NULL</div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-label">MAXIMUM_VALUE</div>
+                <div class="stat-value font-mono" id="statMax">NULL</div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-label">IS_EMPTY?</div>
+                <div class="stat-value font-mono active-status" id="statIsEmpty">TRUE</div>
+              </div>
+
+              <div class="stat-box">
+                <div class="stat-label">IS_FULL?</div>
+                <div class="stat-value font-mono inactive-status" id="statIsFull">FALSE</div>
+              </div>
+
+            </div>
+
+            <!-- Size Progress Visualizer -->
+            <div class="buffer-capacity-bar">
+              <div class="capacity-label">BUFFER CAPACITY LOAD:</div>
+              <div class="capacity-segments" id="capacityGauge">
+                <span class="gauge-cell" data-cap="1"></span>
+                <span class="gauge-cell" data-cap="2"></span>
+                <span class="gauge-cell" data-cap="3"></span>
+                <span class="gauge-cell" data-cap="4"></span>
+                <span class="gauge-cell" data-cap="5"></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Bottom CS Learning Panel -->
+    <section class="learning-section">
+      <article class="cyber-card learning-card" id="learningCard">
+        <div class="card-header">
+          <span class="card-icon">📖</span>
+          <h2 class="card-title">LIFO_CORE_ACADEMIC_CURRICULUM</h2>
+        </div>
+        <div class="card-body learning-grid">
+          
+          <div class="learning-node">
+            <h3 class="node-title"><span class="highlight-cyan">1. CORE OPERATIONS</span></h3>
+            <ul class="node-list">
+              <li><strong>PUSH(x):</strong> Inserts sector <code>x</code> onto the top boundary of the stack. <em>Time Complexity: O(1)</em></li>
+              <li><strong>POP():</strong> Discharges and returns the top sector from the stack. <em>Time Complexity: O(1)</em></li>
+              <li><strong>PEEK() / TOP:</strong> Retrieves the sector address on the top boundary without displacing it. <em>Time Complexity: O(1)</em></li>
+            </ul>
+          </div>
+
+          <div class="learning-node">
+            <h3 class="node-title"><span class="highlight-magenta">2. EDGE BOUNDARIES</span></h3>
+            <ul class="node-list">
+              <li><strong>STACK OVERFLOW:</strong> Triggered when a <code>PUSH</code> is initiated on a stack that has achieved its maximum capacity limit (e.g. Size = 5).</li>
+              <li><strong>STACK UNDERFLOW:</strong> Triggered when a <code>POP</code> or <code>PEEK</code> is executed on an empty stack buffer (Size = 0).</li>
+            </ul>
+          </div>
+
+          <div class="learning-node">
+            <h3 class="node-title"><span class="text-green">3. REAL-WORLD LOGS</span></h3>
+            <ul class="node-list">
+              <li><strong>UNDO / REDO engines:</strong> Pushes history state to go backward; pops states to redo.</li>
+              <li><strong>BROWSER BACKSTACK:</strong> Navigated URLs are pushed; pressing 'Back' pops the current site.</li>
+              <li><strong>COMPILER RUNTIME:</strong> Activates Stack Frames during recursive function routines.</li>
+              <li><strong>EXPRESSION PARSING:</strong> Parentheses balancing and mathematical evaluations.</li>
+            </ul>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+    <!-- Footer System Decors -->
+    <footer class="system-footer">
+      <div class="footer-block">[ ACADEMIC ENGINE TERMINAL ]</div>
+      <div class="footer-block flex-grow"></div>
+      <div class="footer-block">SYSTEM HOST: LOCALHOST // SECTORS ACTIVE</div>
+    </footer>
+
+  </main>
+
+  <!-- Error / Success Screen Overlay (Glitch Notification) -->
+  <div class="glitch-modal" id="sysNotification">
+    <div class="modal-box">
+      <div class="modal-border-glitch"></div>
+      <div class="modal-header" id="notifHeader">[ALERT: SYSTEM_OVERFLOW]</div>
+      <div class="modal-body" id="notifBody">A critical overflow has been captured in the system registers.</div>
+      <button class="modal-close-btn" id="notifClose">DISMISS_ALERT</button>
+    </div>
+  </div>
+
+</body>
+</html>
